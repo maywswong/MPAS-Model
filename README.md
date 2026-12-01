@@ -1,4 +1,4 @@
-# MPAS-A Latent Heating Modification Tool
+# MPAS-A Cloud Diabatic Heating Modification Tool
 
 **Authors:** May Wong & Alexander Lojko
 **Last updated:** October 2026
@@ -24,9 +24,9 @@ This README describes the required setup, configuration options, and recommended
 
 ## Overview
 
-The latent heating modification tool provides the following capabilities:
+The cloud diabatic heating modification tool provides the following capabilities:
 
-* **Geographic control:** Apply latent heating modifications within a user-defined region using an MPAS-A NetCDF mask.
+* **Geographic control:** Apply cloud diabatic heating modifications within a user-defined region using an MPAS-A NetCDF mask.
 * **Configurable heating perturbations:** Amplify or suppress cloud diabatic heating using a single scaling parameter.
 * **Vertical control:** Prescribe the vertical structure of the heating modifications using a cosine weighting function.
   
@@ -40,7 +40,7 @@ Compile this version of MPAS-A which contains the source code additions to modif
 
 ### 2. Create a geographic mask
 
-Before running a simulation, a geographic mask must be generated for the region over which the latent heating modifications will be applied.
+Before running a simulation, a geographic mask must be generated for the region over which the heating modifications will be applied.
 
 The mask is generated using the `create_mask` functionality from the [MPAS-A-Limited-Area-Masks](https://github.com/maywswong/MPAS-A-Limited-Area-Masks/blob/create_mask/README.md) repository.
 
@@ -68,7 +68,7 @@ The mask is read at the first time-step of running MPAS-A in order to determine 
 
 ## Cloud Heating Configuration
 
-The latent heating modification tool is configured through the `&nudging` namelist in `namelist.atmosphere`.
+The heating modification tool is configured through the `&nudging` namelist in `namelist.atmosphere`.
 
 The parameters described below provide control for the user's intended cloud heating modifications.
 
@@ -94,10 +94,10 @@ By default, the tool is disabled. The functionality requires nudging to be enabl
 
 | Parameter                | Description                                                                | Default |
 | :----------------------- | :------------------------------------------------------------------------- | :------ |
-| `config_nudge_mask`      | Enables the geographic mask required for the latent heating modifications. | `'off'` |
+| `config_nudge_mask`      | Enables the geographic mask required for the heating modifications.        | `'off'` |
 | `config_mod_mp_heating`  | Enables modification of microphysics-related diabatic heating.             | `'off'` |
 | `config_mod_cu_heating`  | Enables modification of cumulus-related diabatic heating.                  | `'off'` |
-| `config_const_nudge_fac` | Controls the magnitude and sign of the latent heating modification.        | `0`     |
+| `config_const_nudge_fac` | Controls the magnitude and sign of the heating modification.               | `0`     |
 | `config_z0`              | Sets the lower boundary of the vertical transition layer, in meters.       | `1500`  |
 | `config_z1`              | Sets the upper boundary of the vertical transition layer, in meters.       | `2500`  |
 | `config_nudge_bottom`    | Sets whether to apply the heating modification below the vertical<br> transition layer or not  | `0`     |
@@ -109,7 +109,7 @@ Enables or disables the geographic mask.
 * `'on'`: Enables the mask and allows heating modifications to be restricted to the prescribed geographic region.
 * `'off'`: Disables the mask.
 
-**Important:** The current implementation requires the mask to be enabled for the latent heating modification tool to operate as intended.
+**Important:** The current implementation requires the mask to be enabled for the heating modification tool to operate as intended.
 
 ### `config_mod_mp_heating`
 
@@ -129,7 +129,7 @@ This option is supported for all cumulus parameterization schemes.
 
 ### `config_const_nudge_fac`
 
-Controls the magnitude and sign of the latent heating modification.
+Controls the magnitude and sign of the heating modification.
 
 The parameter determines the fractional change in cloud diabatic heating. 
 
@@ -165,7 +165,7 @@ The region between `config_z0` and `config_z1` acts as a transition zone, where 
 
 ## Vertical Weighting Function
 
-The vertical weighting function allows users to prescribe the vertical structure of the latent heating modifications.
+The vertical weighting function allows users to prescribe the vertical structure of the heating modifications.
 
 The weighting function is controlled by `config_z0`, `config_z1`, and `config_nudge_bottom`. Within the geographic mask, the prescribed heating modification is scaled by a cosine function between the lower and upper boundaries.
 
@@ -179,7 +179,7 @@ config_nudge_bottom = 0
 
 In this configuration:
 
-* Below `config_z0`, no latent heating modification is applied.
+* Below `config_z0`, no heating modification is applied.
 * Between `config_z0` and `config_z1`, the heating modification smoothly increases according to a cosine weighting function.
 * Above `config_z1`, the full modification prescribed by `config_const_nudge_fac` is applied.
 
@@ -197,7 +197,7 @@ In this configuration:
 
 * Below `config_z0`, the full heating modification prescribed by `config_const_nudge_fac` is applied.
 * Between `config_z0` and `config_z1`, the heating modification smoothly decreases according to a cosine weighting function.
-* Above `config_z1`, no latent heating modification is applied.
+* Above `config_z1`, no heating modification is applied.
 
 This configuration is useful for experiments targeting lower-level cloud heating while minimizing modifications to upper-level heating.
 
@@ -265,7 +265,7 @@ If both `config_z0` and `config_z1` are greater than or equal to the model-top h
 
 ## Reporting Bugs
 
-If you encounter a bug or unexpected behavior when using the latent heating modification tool, please report it through the [Issues page](../../issues) of this GitHub repository.
+If you encounter a bug or unexpected behavior when using the cloud diabatic heating modification tool, please report it through the [Issues page](../../issues) of this GitHub repository.
 
 When reporting an issue, please include:
 
