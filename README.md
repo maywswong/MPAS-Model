@@ -3,7 +3,7 @@
 **Authors:** May Wong & Alexander Lojko
 **Last updated:** October 2026
 
-This version of the Model for Prediction Across Scales-Atmoshere (MPAS-A) allows users to amplify or suppress diabatic heating associated with cumulus convection and cloud microphysics schemes through a set of configurable parameters.
+This version of the Model for Prediction Across Scales-Atmoshere (MPAS-A) v8.4.1 allows users to amplify or suppress diabatic heating associated with cumulus convection and cloud microphysics schemes through a set of configurable parameters.
 
 The tool is designed to be used alongside the [`MPAS-A-Limited-Area-Masks`](https://github.com/maywswong/MPAS-A-Limited-Area-Masks) tool, which allows users to prescribe the geographic region over which cloud heating modifications are applied.
 
